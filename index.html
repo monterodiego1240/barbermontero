@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Premium | Estilo & Masculinidad</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           VARIABLES Y RESET
+           ========================================= */
+        :root {
+            --gold: #D4AF37; /* Oro Premium */
+            --gold-hover: #b5952f;
+            --dark-bg: #121212;
+            --dark-card: #1E1E1E;
+            --text-main: #E0E0E0;
+            --text-muted: #B0B0B0; /* Texto ligeramente más claro para mejor lectura */
+            --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15); /* Sombra dorada suave */
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7; /* Mejor legibilidad */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           COMPONENTES UI
+           ========================================= */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gold);
+            color: #050505;
+            padding: 14px 35px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 2px solid var(--gold);
+            transition: var(--transition);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: #000;
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn-gold:hover::before {
+            width: 100%;
+        }
+
+        .btn-gold:hover {
+            color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            /* MODIFICADO: Fuente un poco más grande */
+            font-size: clamp(2.5rem, 5vw, 3.5rem); 
+            color: var(--gold);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Línea decorativa bajo títulos */
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        /* Animación Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           HEADER & NAV
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.85); /* Más transparencia */
+            backdrop-filter: blur(10px); /* Efecto vidrio moderno */
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            position: relative;
+            color: #fff;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('images/BARBER.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background-attachment: fixed; /* Efecto Parallax simple */
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            color: #f0f0f0;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* =========================================
+           SOBRE MÍ
+           ========================================= */
+        .about {
+            padding: 80px 0; 
+            background: var(--dark-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; 
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+        
+        /* Marco decorativo detrás de la imagen */
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(10%); /* Menos gris para más vida */
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: var(--transition);
+        }
+        
+        .about-img:hover img {
+            filter: grayscale(0%);
+        }
+
+        .about-text h3 {
+            font-size: 3rem; 
+            margin-bottom: 25px;
+            color: var(--gold); 
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+        }
+
+        .stat-item h4 {
+            font-size: 2.8rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           SERVICIOS
+           ========================================= */
+        .services {
+            padding: 80px 0; 
+            background: #181818; /* Un poco más claro que bg */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--dark-bg);
+            padding: 40px 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Efecto de borde elegante al hover */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 2px solid var(--gold);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: #1a1a1a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .service-card:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 1px dotted rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .service-header h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .price {
+            font-family: 'Montserrat', sans-serif; /* Precio más moderno */
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           GALERÍA (Categorías)
+           ========================================= */
+        .gallery-section {
+            padding: 80px 0; 
+        }
+
+        .gallery-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .cat-card {
+            background: var(--dark-card);
+            height: 180px; /* Más altas */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Fondo sutil */
+        .cat-card::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .cat-card h3 {
+            z-index: 2;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 0 15px;
+            color: #ccc;
+            transition: var(--transition);
+        }
+
+        .cat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .cat-card:hover::before {
+            opacity: 1;
+        }
+        
+        .cat-card:hover h3 {
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        /* Modal de Galería Específica */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98); /* Fondo casi sólido */
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 60px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-modal-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            z-index: 2100;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover { color: var(--gold); transform: rotate(90deg); }
+
+        .modal-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 50px;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .modal-grid img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 2px;
+            cursor: zoom-in;
+            transition: var(--transition);
+            filter: grayscale(30%);
+        }
+
+        .modal-grid img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        /* Lightbox para una sola imagen (Zoom) */
+        .lightbox-zoom {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-zoom img {
+            max-width: 95%;
+            max-height: 95vh;
+            border: 1px solid var(--gold);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .close-zoom {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 3rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .close-zoom:hover { color: var(--gold); }
+
+        /* =========================================
+           HORARIOS Y UBICACIÓN
+           ========================================= */
+        .info-section {
+            padding: 80px 0; 
+            background: var(--dark-card);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .hours-card {
+            background: var(--dark-bg);
+            padding: 50px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .hours-list li:last-child { border-bottom: none; }
+
+        .hours-list li strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            border: 1px solid #333;
+        }
+
+        .address-box {
+            margin-top: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* =========================================
+           NUEVO ESTILO: FORMULARIO DE RESERVA (MEJORADO)
+           ========================================= */
+        .booking-section {
+            padding: 80px 0; 
+            background: var(--dark-bg);
+            background-image: radial-gradient(circle at top right, rgba(212,175,55,0.05), transparent 40%);
+        }
+
+        .booking-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: #151515;
+            padding: 60px 50px;
+            border: 1px solid rgba(255,255,255,0.05);
+            border-top: 4px solid var(--gold);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4); /* Sombra más profunda */
+            position: relative;
+        }
+        
+        /* Detalle decorativo esquina */
+        .booking-container::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 0 30px 30px;
+            border-color: transparent transparent var(--gold) transparent;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 18px;
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            border-bottom: 2px solid #333; /* Énfasis en borde inferior */
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            border-radius: 0; /* Estilo cuadrado */
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #333;
+            border-bottom-color: var(--gold); /* Highlight dorado al foco */
+            background-color: #111;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .form-input::placeholder {
+            color: #555;
+            font-style: italic;
+        }
+
+        /* Input tipo fecha y hora icono */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) sepia(1) saturate(5) hue-rotate(5deg); /* Tono dorado */
+            cursor: pointer;
+            opacity: 0.6;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator:hover,
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+
+        /* Layout de dos columnas para fecha y hora */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #080808;
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Línea dorada superior */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin: 0 12px;
+            color: #aaa;
+            transition: var(--transition);
+            font-size: 1.3rem;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .social-links a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-5px);
+            background: transparent;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           WHATSAPP FLOTANTE
+           ========================================= */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #25d366;
+            color: #fff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 999;
+            transition: var(--transition);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #1ebc57;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            /* Header & Nav adjustments */
+            header {
+                padding: 15px 0; /* Header un poco más delgado en móvil */
+            }
+
+            header .container {
+                width: 100%; 
+                padding: 0 20px;
+                max-width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            nav {
+                width: 100%;
+                display: flex;
+                justify-content: space-between; /* Clave: Logo izquierda, Hamburguesa derecha */
+                align-items: center;
+            }
+
+            .logo {
+                margin-left: 0;
+            }
+            
+            .logo-text {
+                font-size: 1.4rem; 
+            }
+
+            .hamburger {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                position: fixed; 
+                top: 60px; 
+                right: -100%;
+                background: rgba(12, 12, 12, 0.98); /* Fondo casi sólido */
+                height: 100vh;
+                width: 100%; 
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 80px;
+                transition: 0.4s ease;
+                align-items: center;
+            }
+            
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.4rem; margin-bottom: 25px; letter-spacing: 2px; }
+
+            /* Hierarchy & Spacing adjustments for Mobile */
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; }
+            
+            .section-title { margin-bottom: 2.5rem; }
+            .section-title h2 { font-size: 2rem; }
+            
+            /* Sections Padding - Más compacto en móvil */
+            .about, .services, .gallery-section, .info-section, .booking-section {
+                padding: 50px 0; 
+            }
+            
+            .about-grid, .services-grid, .info-grid, .form-row, .gallery-categories {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .about-text { text-align: center; }
+            .about-text h3 { font-size: 2rem; margin-bottom: 15px; }
+            .about-text p { font-size: 0.95rem; }
+            
+            .stats { 
+                justify-content: space-around; 
+                gap: 15px; 
+                margin-top: 30px; 
+                padding-top: 20px;
+                flex-wrap: wrap;
+            }
+            .stat-item h4 { font-size: 2rem; }
+            .stat-item span { font-size: 0.75rem; }
+
+            /* Reset container width specifically for sections to ensure content doesn't touch edges */
+            .container { width: 90%; padding: 0 15px; }
+            
+            .booking-container { padding: 30px 20px; }
+            
+            /* Asegurar que las imágenes no se estiren raro */
+            .about-img img { height: 300px; }
+        }
+
+        /* Ajuste para escritorio: Secciones más a la derecha */
+        @media (min-width: 1024px) {
+            .container {
+                /* Sin desplazamientos raros, se mantiene centrado */
+                margin: 0 auto; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-text">BARBER<span style="color:#fff">MONTERO</span></span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio" onclick="toggleMenu()">Inicio</a></li>
+                    <li><a href="#sobre-mi" onclick="toggleMenu()">Sobre Mí</a></li>
+                    <li><a href="#servicios" onclick="toggleMenu()">Servicios</a></li>
+                    <li><a href="#galeria" onclick="toggleMenu()">Galería</a></li>
+                    <li><a href="#agendar" onclick="toggleMenu()" style="color:var(--gold);">Agendar</a></li> <!-- Link Agregado -->
+                    <li><a href="#ubicacion" onclick="toggleMenu()">Ubicación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container hero-content reveal">
+            <p>ESTILO MASCULINO & TRADICIÓN</p>
+            <h1>EXPERIENCIA PREMIUM <br> EN CADA CORTE</h1>
+            <!-- Botón actualizado para llevar al formulario -->
+            <a href="#agendar" class="btn-gold">Agendar Cita <i class="fas fa-calendar-alt"></i></a>
+        </div>
+    </section>
+
+    <section class="about" id="sobre-mi">
+        <div class="container about-grid">
+            <div class="about-text reveal">
+                <h3>El Arte de la Barbería</h3>
+                <p>Soy un profesional apasionado por rescatar la elegancia clásica y fusionarla con las tendencias modernas. Con más de una década perfeccionando el arte de las tijeras y la navaja, mi objetivo no es solo cortar cabello, sino potenciar tu imagen y confianza.</p>
+                <p>Mi silla es un espacio de relajación y precisión. Cada detalle cuenta, desde el ángulo del desvanecido hasta el aroma de la toalla caliente.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>10+</h4>
+                        <span>Años Exp.</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>5k+</h4>
+                        <span>Clientes</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <span>Estilo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-img reveal">
+                <img src="images/sobre1.jpg" alt="Barbero Profesional">
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Nuestros Servicios</h2>
+                <p>Calidad y Precisión</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Corte Clásico</h3>
+                        <span class="price">$350</span>
+                    </div>
+                    <p class="service-desc">Tijera y máquina, acabado natural, peinado con producto premium y perfilado de cuello.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Low Fade</h3>
+                        <span class="price">$380</span>
+                    </div>
+                    <p class="service-desc">Degradado bajo impecable, integrando la piel con el volumen superior. Estilo moderno.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Mid/High Fade</h3>
+                        <span class="price">$380</span>
+                    </div>
+                    <p class="service-desc">Degradado medio o alto con gran contraste. Ideal para estilos urbanos y definidos.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Barba Completa</h3>
+                        <span class="price">$250</span>
+                    </div>
+                    <p class="service-desc">Perfilado con navaja, recorte de volumen, hidratación con aceites y toalla caliente.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Afeitado Royal</h3>
+                        <span class="price">$300</span>
+                    </div>
+                    <p class="service-desc">Ritual tradicional con toalla caliente, espuma de afeitar premium y navaja libre.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="service-header">
+                        <h3>Corte Infantil</h3>
+                        <span class="price">$280</span>
+                    </div>
+                    <p class="service-desc">Paciencia y estilo para los más pequeños. (Hasta 12 años).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Galería de Trabajos</h2>
+                <p>Selecciona una categoría</p>
+            </div>
+
+            <div class="gallery-categories reveal">
+                <div class="cat-card" onclick="openCategory('nino')">
+                    <h3>Cortes de Niño</h3>
+                </div>
+                <div class="cat-card" onclick="openCategory('clasico')">
+                    <h3>Cortes Clásicos</h3>
+                </div>
+                <div class="cat-card" onclick="openCategory('fade')">
+                    <h3>Low Fade</h3>
+                </div>
+                <div class="cat-card" onclick="openCategory('barba')">
+                    <h3>Barbas</h3>
+                </div>
+                <div class="cat-card" onclick="openCategory('color')">
+                    <h3>Color y Diseño</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: FORMULARIO DE RESERVA -->
+    <section class="booking-section" id="agendar">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Reserva tu Cita</h2>
+                <p>Asegura tu lugar</p>
+            </div>
+            
+            <div class="booking-container reveal">
+                <form id="bookingForm" onsubmit="enviarWhatsApp(event)">
+                    <div class="form-group">
+                        <label for="cliente" class="form-label">Nombre Completo</label>
+                        <input type="text" id="cliente" class="form-input" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="corte" class="form-label">Servicio / Corte</label>
+                        <select id="corte" class="form-select" required>
+                            <option value="" disabled selected>Selecciona un estilo</option>
+                            <option value="Corte Clásico">Corte Clásico</option>
+                            <option value="Low Fade">Low Fade</option>
+                            <option value="Mid/High Fade">Mid/High Fade</option>
+                            <option value="Barba Completa">Barba Completa</option>
+                            <option value="Afeitado Royal">Afeitado Royal</option>
+                            <option value="Corte Infantil">Corte Infantil</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha" class="form-label">Día</label>
+                            <input type="date" id="fecha" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora" class="form-label">Horario</label>
+                            <select id="hora" class="form-select" required>
+                                <option value="" disabled selected>Hora</option>
+                                <option value="10:00 AM">10:00 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="12:00 PM">12:00 PM</option>
+                                <option value="01:00 PM">01:00 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                                <option value="04:00 PM">04:00 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                                <option value="06:00 PM">06:00 PM</option>
+                                <option value="07:00 PM">07:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button type="submit" class="btn-gold" style="width: 100%; padding: 18px;">Confirmar Cita</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section" id="ubicacion">
+        <div class="container info-grid">
+            <div class="hours-block reveal">
+                <div class="section-title" style="text-align: left;">
+                    <h2>Horarios</h2>
+                    <p>Visítanos</p>
+                </div>
+                <div class="hours-card">
+                    <ul class="hours-list">
+                        <li><span>Lunes - Viernes</span> <strong>10:00 AM - 8:00 PM</strong></li>
+                        <li><span>Sábado</span> <strong>09:00 AM - 6:00 PM</strong></li>
+                        <li><span>Domingo</span> <strong>Cerrado</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="location-block reveal">
+                <div class="section-title" style="text-align: left;">
+                    <h2>Ubicación</h2>
+                    <p>Encuéntranos</p>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.538350616997!2d-99.16869368561793!3d19.43260798688463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f8cb15e064e9%3A0x6e29712061030e22!2sPalacio%20de%20Bellas%20Artes!5e0!3m2!1ses!2smx!4v1614187053005!5m2!1ses!2smx" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="address-box">
+                    <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Av. Principal 123, Zona Centro, Ciudad</p>
+                    <br>
+                    <a href="https://goo.gl/maps/placeholder" target="_blank" class="btn-gold" style="font-size: 0.8rem; padding: 12px 25px;">Cómo llegar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">BARBER<span style="color:#fff">MONTERO</span></a>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <p class="copyright">&copy; 2023 BarberMontero Premium. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="categoryModal" class="gallery-modal">
+        <span class="close-modal" onclick="closeCategory()">&times;</span>
+        <div class="gallery-modal-content">
+            <h2 id="modalTitle" class="modal-title">Categoría</h2>
+            <div id="modalGrid" class="modal-grid">
+            </div>
+        </div>
+    </div>
+
+    <div id="lightboxZoom" class="lightbox-zoom" onclick="closeZoom()">
+        <span class="close-zoom">&times;</span>
+        <img id="zoomImg" src="" alt="Zoom">
+    </div>
+
+    <script>
+        // 1. Menú Móvil
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            toggleMenu();
+        });
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+        }
+
+        // 2. Sticky Header Change
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '10px 0';
+                header.style.background = 'rgba(18, 18, 18, 0.95)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.background = 'rgba(18, 18, 18, 0.85)';
+            }
+        });
+
+        // 3. Animaciones Reveal al Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Activar al cargar
+        revealOnScroll();
+
+        // 4. Lógica de Galería por Categorías
+        
+        // Datos simulados de imágenes (Rutas placeholders como pediste)
+        const galleryData = {
+            'nino': [
+                'images/niño1.jpg', 'images/niño2.jpg', 'images/niño3.jpg', 'images/niño4.jpg'
+            ],
+            'clasico': [
+                'images/clasico1.jpg', 'images/clasico2.jpg', 'images/clasico3.jpg', 'images/clasico4.jpg', 'images/clasico5.jpg'
+            ],
+            'fade': [
+                'images/fade1.jpg', 'images/fade2.jpg', 'images/fade3.jpg', 'images/fade4.jpg'
+            ],
+            'barba': [
+                'images/barba1.jpg', 'images/barba2.jpg', 'images/barba3.jpg'
+            ],
+            'color': [
+                'images/color1.jpg', 'images/color2.jpg', 'images/color3.jpg'
+            ]
+        };
+
+        const categoryModal = document.getElementById('categoryModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalGrid = document.getElementById('modalGrid');
+
+        function openCategory(cat) {
+            // Limpiar contenido anterior
+            modalGrid.innerHTML = '';
+            
+            // Título bonito
+            const titles = {
+                'nino': 'Cortes de Niño',
+                'clasico': 'Cortes Clásicos',
+                'fade': 'Low & Mid Fade',
+                'barba': 'Barbas & Afeitado',
+                'color': 'Diseño y Color'
+            };
+            modalTitle.innerText = titles[cat];
+
+            // Inyectar imágenes
+            const images = galleryData[cat];
+            if(images) {
+                images.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = titles[cat];
+                    // Evento para Zoom
+                    img.onclick = function(e) {
+                        e.stopPropagation(); // Evitar cerrar modal de categoría
+                        openZoom(this.src);
+                    };
+                    modalGrid.appendChild(img);
+                });
+            }
+
+            // Mostrar Modal
+            categoryModal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Bloquear scroll
+        }
+
+        function closeCategory() {
+            categoryModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Reactivar scroll
+        }
+
+        // 5. Lógica Lightbox Zoom (Imagen Individual)
+        const lightboxZoom = document.getElementById('lightboxZoom');
+        const zoomImg = document.getElementById('zoomImg');
+
+        function openZoom(src) {
+            zoomImg.src = src;
+            lightboxZoom.style.display = 'flex';
+        }
+
+        function closeZoom() {
+            lightboxZoom.style.display = 'none';
+        }
+
+        // 6. LÓGICA DE ENVÍO POR WHATSAPP (Nuevo)
+        function enviarWhatsApp(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('cliente').value;
+            const corte = document.getElementById('corte').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+
+            // Número de la barbería (Cámbialo por el real)
+            const numeroTelefono = "1234567890"; 
+
+            const mensaje = `Hola, quiero agendar una cita en BarberMontero.%0A%0A*Cliente:* ${nombre}%0A*Corte:* ${corte}%0A*Fecha:* ${fecha}%0A*Hora:* ${hora}`;
+
+            const url = `https://wa.me/${numeroTelefono}?text=${mensaje}`;
+            
+            window.open(url, '_blank');
+        }
+
+    </script>
+</body>
+</html>
